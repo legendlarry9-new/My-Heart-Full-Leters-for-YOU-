@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eadb">
+<title>Heart Full of Letters</title>
+<style>
+:root{
+  --paper:#fffaf4;--ink:#51413f;--muted:#927d79;--rose:#c77f88;
+  --rose-dark:#985765;--sage:#87917a;--line:#ead7d5;--bg:#eadcda;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{width:min(100%,520px);min-height:100vh;margin:auto;padding:18px 15px 34px;background:
+ radial-gradient(circle at 10% 8%,rgba(255,255,255,.55),transparent 24%),
+ repeating-linear-gradient(0deg,rgba(120,90,60,.025) 0px,rgba(120,90,60,.025) 1px,transparent 1px,transparent 5px),
+ #f8eeeb;box-shadow:0 0 35px #7b695533}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 18px;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.brand{font-weight:bold;color:var(--rose-dark)}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paper{position:relative;background:var(--paper);padding:27px 22px;border:1px solid #e8dccb;box-shadow:0 8px 22px #59452a18;transform:rotate(-.25deg)}
+.paper:before{content:"";position:absolute;inset:7px;border:1px dashed #dfcfbc;pointer-events:none}
+.inner{position:relative;z-index:1}
+.tape{width:76px;height:21px;background:#d6b8a0a8;position:absolute;top:-10px;left:calc(50% - 38px);transform:rotate(-3deg);z-index:2}
+.kicker{text-align:center;font:10px Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--rose-dark);margin:5px 0 13px}
+h1{font-size:clamp(30px,8vw,42px);font-weight:normal;line-height:1.1;text-align:center;margin:8px 0 14px;color:#6d5148}
+h2{font-size:27px;font-weight:normal;line-height:1.15;margin:8px 0 12px;color:#6d5148}
+p{font-size:16px;line-height:1.75;white-space:pre-line}
+.center{text-align:center}
+.sub{color:var(--muted);font-size:14px}
+.stamp{width:112px;height:112px;border:1px solid #c99c8e;border-radius:50%;display:grid;place-items:center;margin:22px auto;color:var(--rose-dark);font-size:42px;transform:rotate(-9deg);background:#f8eee5}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid var(--rose-dark);border-radius:3px;padding:12px 19px;background:var(--rose-dark);color:white;font:13px Arial,sans-serif;letter-spacing:.4px;min-height:44px}
+.btn.secondary{background:transparent;color:var(--rose-dark)}
+.btn:active{transform:scale(.98)}
+.choices{display:grid;gap:11px;margin-top:20px}
+.letter-choice{display:flex;align-items:center;gap:13px;text-align:left;width:100%;border:1px solid var(--line);background:#fffdf8;padding:13px 14px;color:var(--ink);box-shadow:2px 3px 0 #eadbca}
+.letter-choice .emoji{font-size:25px;width:34px;text-align:center}
+.letter-choice strong{display:block;font-size:16px;font-weight:normal}
+.letter-choice small{display:block;color:var(--muted);font:11px Arial,sans-serif;margin-top:4px}
+.letter-choice .arrow{margin-left:auto;color:var(--rose-dark);font-size:20px}
+.letter-body{margin-top:18px;padding:17px 15px;background:#fffdf8;border-left:3px solid #c88f83;min-height:160px}
+.letter-body p{margin:0 0 13px}
+.sign{font-style:italic;color:var(--rose-dark);margin-top:22px}
+.progress{height:3px;background:#e2d4c4;margin:15px 0 18px}
+.progress span{display:block;height:100%;background:var(--rose);width:0;transition:width .25s}
+.footer{text-align:center;color:#9a8979;font:10px Arial,sans-serif;letter-spacing:1.3px;margin:22px 0 0}
+.no-note{display:none;margin-top:17px;color:var(--rose-dark);font-size:14px;text-align:center;font-style:italic}
+.backline{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+.backline .btn{flex:1;padding:11px 8px}
+@media(min-width:520px){.app{margin:22px auto;min-height:calc(100vh - 44px);border-radius:4px}}
+.page#hiddenLetter .paper{background:#f8eeed;border-color:#d9bfc1;box-shadow:0 10px 30px #754b551f}
+.page#hiddenLetter .paper:before{border-color:#d7b9bd}
+.page#hiddenLetter h1{color:#89515e}
+.page#hiddenLetter .letter-body{background:#fff9f8;border-left-color:#985765}
+.letter-choice:focus-visible,.btn:focus-visible{outline:3px solid #c77f88;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><span class="brand">♡ heart full of letters</span><span id="topLabel">a letter for you</span></div>
+
+  <section class="page active" id="welcome">
+    <div class="paper"><div class="tape"></div><div class="inner">
+      <div class="kicker">a little something from my heart</div>
+      <h1>Heart Full of Letters</h1>
+      <div class="stamp">♡</div>
+      <p class="center">I gathered these letters in one little place, each carrying words and feelings I wanted to share with you.</p>
+      <h2 class="center" style="font-size:22px;margin-top:24px">Would you like to open them?</h2>
+      <div class="actions">
+        <button class="btn" onclick="showPage('intro')">Yes, tell me ♡</button>
+        <button class="btn secondary" onclick="return false">No</button>
+      </div>
+    </div></div>
+    <div class="footer">MADE WITH CARE · OPEN WHEN YOU LIKE</div>
+  </section>
+
+  <section class="page" id="intro">
+    <div class="paper"><div class="tape"></div><div class="inner">
+      <div class="kicker">before the letters</div><h1>A Small Explanation</h1>
+      <p id="introText">Hi.
+
+I made this little space because there are things I wanted to say, and I thought it would be nice to put them together in one place.
+
+Hindi ito ginawa para pilitin ka sa kahit ano, or para humingi ng sagot. I just wanted to share these words with you. You can read them whenever you want, at your own pace.
+
+Some pages are about special days, some are about memories, and some are about things I have been wanting to express.
+
+I hope you find a little warmth in them.</p>
+      <div class="actions"><button class="btn" onclick="showPage('menu')">Continue →</button></div>
+    </div></div>
+    <div class="footer">TAKE YOUR TIME</div>
+  </section>
+
+  <section class="page" id="menu">
+    <div class="paper"><div class="tape"></div><div class="inner">
+      <div class="kicker">eight letters, one little collection</div><h1>Letters for You</h1>
+      <p class="center sub">Each envelope holds a page. Open them in order, and take your time.</p>
+      <div class="progress"><span id="menuProgress"></span></div>
+      <div class="choices" id="choices"></div>
+      <div id="hiddenUnlock" style="display:none;margin-top:18px;padding:16px;border:1px dashed #b96f70;background:#fbf1ec;text-align:center">
+        <div style="font-size:25px">✧ 💌 ✧</div>
+        <p style="margin:8px 0;font-size:15px;color:#925657">You've opened all eight letters...</p>
+        <button class="btn" onclick="openHiddenLetter()">Open the hidden letter ♡</button>
+      </div>
+    </div></div>
+    <div class="footer">ONE PAGE AT A TIME · ♡</div>
+  </section>
+
+  <section class="page" id="letter">
+    <div class="paper"><div class="tape"></div><div class="inner">
+      <div class="kicker" id="letterKicker">a letter for you</div>
+      <h1 id="letterTitle">Merry Christmas</h1>
+      <div class="letter-body"><p id="letterText"></p></div>
+      <p class="sign" id="letterSign">— from me, with care ♡</p>
+      <div class="progress"><span id="letterProgress"></span></div>
+      <div class="backline">
+        <button class="btn secondary" id="prevBtn" onclick="moveLetter(-1)">← Previous</button>
+        <button class="btn" id="nextBtn" onclick="moveLetter(1)">Next →</button>
+      </div>
+      <div class="actions"><button class="btn secondary" onclick="showPage('menu')">Back to letters</button></div>
+    </div></div>
+    <div class="footer">THANK YOU FOR READING</div>
+  </section>
+
+  <section class="page" id="hiddenLetter">
+    <div class="paper"><div class="tape"></div><div class="inner">
+      <div class="kicker">something you found along the way</div>
+      <h1 id="hiddenTitle">One Last Page</h1>
+      <div class="stamp">✧</div>
+      <div class="letter-body"><p id="hiddenText">Your final message will go here. This page is meant for the words you added after everything changed.</p></div>
+      <p class="sign">— one last page, from my heart ♡</p>
+      <div class="actions"><button class="btn secondary" onclick="showPage('menu')">Back to letters</button></div>
+    </div></div>
+    <div class="footer">YOU FOUND THE HIDDEN PAGE · ♡</div>
+  </section>
+</main>
+<script>
+const letters = [
+ {emoji:"🎄",title:"Merry Christmas",desc:"A little warmth this Christmas",text:`Merry Christmas!
+
+I hope this season gives you reasons to smile, moments to rest, and people who make you feel loved and appreciated.
+
+Kahit iba na ang situation natin ngayon, I still genuinely wish you a peaceful and happy Christmas. Thank you for the memories and for the moments we once shared.
+
+I hope you enjoy the holidays. Please take care of yourself, always.
+
+Merry Christmas. ♡`},
+ {emoji:"🌻",title:"A Motivation Letter",desc:"For the days that feel difficult",text:`Hi.
+
+I just want to remind you that you are capable of more than you sometimes think. I know there will be days when things feel heavy, when you get tired, or when you start doubting yourself.
+
+Please don't be too hard on yourself. Take things one step at a time. Rest when you need to, but don't forget the dreams and goals that matter to you.
+
+I hope you keep choosing to grow, even on the days when progress feels small. I'm wishing you strength and happiness in everything you pursue.`},
+ {emoji:"💌",title:"Happy Monthsary",desc:"A page for the memories we shared",text:`Happy monthsary.
+
+I know things are different now, but I still remember the meaning these dates once had for us. Thank you for the time, memories, laughter, lessons, and love that we shared.
+
+There were things I could have done better, and there are moments I will always remember with appreciation.
+
+Whatever happens from here, I hope you know that the time we spent together mattered to me. ♡`},
+ {emoji:"✨",title:"Happy New Year",desc:"Wishes for the year ahead",text:`Happy New Year!
+
+Another year is beginning, and I hope it brings you new opportunities, good health, genuine happiness, and the courage to reach your goals.
+
+I hope this year is kinder to you. I hope you get to experience the things you've been working hard for, and that you find peace even in uncertain moments.
+
+Thank you for being part of my story. I sincerely wish you a beautiful year ahead.`},
+ {emoji:"🏡",title:"Our Future Plans",desc:"The future I once imagined with you",text:`There were so many little things I imagined us doing someday.
+
+The simple dates, the places we wanted to visit, the achievements we wanted to celebrate, and the ordinary days we thought we would share.
+
+I pictured us growing, becoming better people, supporting each other's dreams, and building a life through patience and effort.
+
+I don't know what the future holds now. But those dreams were real to me, and I will always remember them as a meaningful part of our story.`},
+ {emoji:"🌧️",title:"A Life Without You",desc:"What changed and what I am learning",text:`Life feels different without you.
+
+There are moments when I still instinctively want to tell you something, share a small achievement, or ask how your day went. Then I remember that things are no longer the same.
+
+I am learning to face those quiet moments, to become stronger on my own, and to accept the changes I cannot control.
+
+I won't pretend that everything is easy. But I hope, with time, I learn to carry the memories without allowing the sadness to stop me from living.`},
+ {emoji:"🕊️",title:"My Apology",desc:"Things I wish I had done better",text:`I want to say sorry for the times I fell short.
+
+I'm sorry for the moments I made you feel unappreciated, for the things I failed to notice, and for the ways I could have shown my love better.
+
+I know an apology cannot undo what happened, and I don't expect these words to erase the hurt. I am responsible for learning from my mistakes and becoming better through my actions.
+
+You deserved patience, understanding, and effort. I'm sorry for the times I did not give those the way I should have.`},
+ {emoji:"❤️",title:"One Last Page",desc:"A closing message from the heart",text:`If you've reached this page, thank you for taking the time to read these letters.
+
+I made this because I wanted to express some things in a thoughtful way. Not every feeling is easy to say out loud, and sometimes writing helps me find the words.
+
+I am grateful for the good memories, and I hope life brings you the happiness and peace you deserve.
+
+Whatever the future looks like, please take care of yourself.
+
+With sincerity and care,
+me. ♡`}
+];
+let current=0;
+let read=new Set(JSON.parse(localStorage.getItem('heartLettersOpened')||'[]')); 
+let visitHistory=[];
+let shuffledOrder=[];
+
+function shuffle(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ const labels={welcome:'a little keepsake',intro:'before the letters',menu:'the collection',letter:'one letter at a time',hiddenLetter:'one last page'};
+ document.getElementById('topLabel').textContent=labels[id]||'a letter for you';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderMenu(){
+ const list=document.getElementById('choices');
+ list.innerHTML='';
+ shuffledOrder.forEach(i=>{
+  const l=letters[i];
+  const b=document.createElement('button');
+  b.className='letter-choice';
+  b.innerHTML=`<span class="emoji">${l.emoji}</span><span><strong>${l.title}</strong><small>${l.desc}${read.has(i)?' · Opened ✓':''}</small></span><span class="arrow">›</span>`;
+  b.onclick=()=>openLetter(i,true);
+  list.appendChild(b);
+ });
+ document.getElementById('menuProgress').style.width=(read.size/letters.length*100)+'%';
+ document.getElementById('hiddenUnlock').style.display=read.size===letters.length?'block':'none';
+}
+function openLetter(i,fromMenu=false){
+ current=i;
+ const l=letters[i];
+ read.add(i);
+ localStorage.setItem('heartLettersOpened',JSON.stringify([...read]));
+ if(fromMenu || visitHistory[visitHistory.length-1]!==i)visitHistory.push(i);
+ document.getElementById('letterKicker').textContent=`${read.size} of ${letters.length} letters opened`;
+ document.getElementById('letterTitle').textContent=l.title;
+ document.getElementById('letterText').textContent=l.text;
+ document.getElementById('letterProgress').style.width=(read.size/letters.length*100)+'%';
+ document.getElementById('prevBtn').disabled=visitHistory.length<2;
+ document.getElementById('prevBtn').style.opacity=visitHistory.length<2?'.45':'1';
+ document.getElementById('nextBtn').textContent=read.size===letters.length?'Back to collection →':'Next letter →';
+ renderMenu();
+ showPage('letter');
+}
+function moveLetter(step){
+ if(step<0){
+  if(visitHistory.length<2)return;
+  visitHistory.pop();
+  const previous=visitHistory[visitHistory.length-1];
+  current=previous;
+  const l=letters[current];
+  document.getElementById('letterKicker').textContent=`${read.size} of ${letters.length} letters opened`;
+  document.getElementById('letterTitle').textContent=l.title;
+  document.getElementById('letterText').textContent=l.text;
+  document.getElementById('letterProgress').style.width=(read.size/letters.length*100)+'%';
+  document.getElementById('prevBtn').disabled=visitHistory.length<2;
+  document.getElementById('prevBtn').style.opacity=visitHistory.length<2?'.45':'1';
+  document.getElementById('nextBtn').textContent=read.size===letters.length?'Back to collection →':'Next letter →';
+  showPage('letter');
+  return;
+ }
+ const unread=letters.map((_,i)=>i).filter(i=>!read.has(i));
+ if(unread.length===0){
+  renderMenu();
+  showPage('menu');
+  return;
+ }
+ openLetter(unread[0],false);
+}
+function openHiddenLetter(){
+ if(read.size!==letters.length)return;
+ showPage('hiddenLetter');
+}
+shuffledOrder=letters.map((_,i)=>i);
+renderMenu();
+</script>
+</body>
+</html>
