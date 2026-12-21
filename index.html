@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3dedb">
+<title>My Heart Full of Letters for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fffaf1;
+  --paper-edge:#ecd9c4;
+  --blush:#f3dedb;
+  --rose:#c98a92;
+  --rose-soft:#f1cfd0;
+  --red:#9b2c3a;
+  --red-deep:#7a1f2e;
+  --gold:#c9a45c;
+  --ink:#4a3a37;
+  --muted:#8f7873;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--serif);
+  background:
+    radial-gradient(circle at 15% 0%,#fff6f1 0,transparent 40%),
+    radial-gradient(circle at 90% 100%,#f7cfd0 0,transparent 45%),
+    var(--blush);
+  background-attachment:fixed;
+  transition:background-color .4s ease;
+}
+button{font:inherit;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- floating decoration (letters 1-8 only) ---------- */
+#fall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#fall span{position:absolute;top:-30px;opacity:0;animation:fall linear infinite;will-change:transform}
+@keyframes fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+  10%{opacity:.5}
+  90%{opacity:.4}
+  100%{transform:translate3d(var(--drift,20px),105vh,0) rotate(200deg);opacity:0}
+}
+
+/* ---------- app column ---------- */
+.app{
+  position:relative;z-index:1;width:min(100%,560px);min-height:100vh;margin:0 auto;
+  padding:max(16px,env(safe-area-inset-top)) 14px max(34px,env(safe-area-inset-bottom));
+}
+@media(min-width:600px){.app{padding-top:28px}}
+.top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  margin:4px 4px 26px;font-family:var(--display);font-size:17px;font-style:italic;color:var(--red);
+}
+.top #topLabel{color:var(--muted);font-size:15px}
+
+.page{display:none}
+.page.active{display:block}
+
+/* ---------- the paper: grows with its content, never fixed height ---------- */
+.paper{
+  position:relative;height:auto;min-height:260px;
+  padding:46px 24px 32px;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(45deg,rgba(201,164,92,.045) 0 2px,transparent 2px 9px);
+  border:1px solid var(--paper-edge);
+  border-radius:3px;
+  box-shadow:0 1px 0 #fff inset,0 14px 34px rgba(122,31,46,.13),0 2px 6px rgba(122,31,46,.08);
+}
+.paper::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(201,138,146,.38);border-radius:2px;pointer-events:none;
+}
+.paper > *{position:relative}
+.bow{position:absolute!important;top:-20px;left:50%;width:70px;height:44px;margin-left:-35px;color:var(--red);filter:drop-shadow(0 2px 2px rgba(122,31,46,.25));z-index:2}
+.unfold{animation:unfold .6s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 0}
+@keyframes unfold{
+  from{opacity:0;transform:perspective(900px) rotateX(-14deg) translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+
+.kicker{text-align:center;font-family:var(--display);font-style:italic;font-size:18px;color:var(--rose);margin:0 0 6px}
+h1{
+  font-family:var(--display);font-weight:600;font-size:clamp(34px,9vw,46px);line-height:1.05;
+  text-align:center;color:var(--red-deep);margin:4px 0 12px;
+}
+h1:focus{outline:none}
+.divider{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--rose);margin:4px 0 22px}
+.divider svg{width:13px;height:13px}
+.divider .star{color:var(--gold);width:10px;height:10px}
+.divider::before,.divider::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--rose-soft))}
+.divider::after{transform:scaleX(-1)}
+
+p{margin:0 0 1.1em;font-size:17px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+.center{text-align:center}
+.sub{color:var(--muted);font-size:15.5px;line-height:1.7}
+.letter-text p:last-child{margin-bottom:0}
+.sign{margin:30px 0 0;text-align:right;font-family:var(--display);font-style:italic;font-size:21px;color:var(--red)}
+
+/* ---------- buttons ---------- */
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{
+  min-height:46px;padding:11px 22px;border-radius:999px;border:1px solid var(--red);
+  background:var(--red);color:#fff;font-size:15px;letter-spacing:.2px;
+  transition:transform .15s ease,background .2s ease,box-shadow .2s ease;
+  box-shadow:0 4px 12px rgba(155,44,58,.22);
+}
+.btn:hover{background:var(--red-deep)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:transparent;color:var(--red);box-shadow:none}
+.btn.secondary:hover{background:rgba(155,44,58,.07)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.navrow{display:flex;gap:10px;margin-top:30px}
+.navrow .btn{flex:1;padding-left:10px;padding-right:10px}
+:is(button,a):focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* ---------- progress ---------- */
+.progress{height:4px;border-radius:4px;background:#ecdcd0;margin:18px 0 8px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--red));border-radius:4px;transition:width .4s ease}
+.count{text-align:center;font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 2px}
+
+.footer{text-align:center;font-family:var(--display);font-style:italic;font-size:15px;color:var(--muted);margin:22px 0 0}
+
+/* ---------- welcome envelope ---------- */
+.envelope{
+  position:relative;display:block;width:min(300px,76vw);aspect-ratio:3/2;margin:26px auto 14px;
+  border:0;background:none;padding:0;perspective:900px;-webkit-tap-highlight-color:transparent;
+}
+.envelope > span{position:absolute;display:block}
+.env-back{inset:0;background:#e3b7bb;border-radius:5px}
+.env-card{
+  left:9%;right:9%;top:10%;bottom:10%;background:var(--paper);border-radius:3px;
+  display:grid!important;place-items:center;font-family:var(--display);font-style:italic;font-size:24px;color:var(--red);
+  transition:transform .9s cubic-bezier(.3,.8,.3,1) .3s;z-index:1;box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+.env-front{inset:0;background:#efc9cc;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2;border-radius:0 0 5px 5px}
+.env-flap{
+  left:0;right:0;top:0;height:56%;background:#d99ca3;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0;transition:transform .65s ease,z-index 0s .3s;z-index:3;
+}
+.env-seal{
+  left:50%;top:56%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:var(--red);color:#fff;
+  display:grid!important;place-items:center;font-size:20px;z-index:4;box-shadow:0 2px 6px rgba(0,0,0,.3);
+  transition:opacity .3s ease;animation:beat 2.4s ease-in-out infinite;
+}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .env-card{transform:translateY(-46%)}
+.envelope.open .env-seal{opacity:0;animation:none}
+
+/* ---------- menu: envelope cards ---------- */
+.choices{display:grid;gap:12px;margin-top:22px}
+.letter-choice{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;
+  border:1px solid var(--paper-edge);border-radius:4px;background:#fffdf8;color:var(--ink);
+  box-shadow:0 3px 0 rgba(201,138,146,.25);transition:transform .15s ease,box-shadow .15s ease;
+}
+.letter-choice:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(201,138,146,.25)}
+.mini-env{
+  position:relative;flex:none;width:52px;height:36px;border-radius:3px;background:var(--rose-soft);border:1px solid #e1b3b6;overflow:hidden;
+  display:grid;place-items:center;font-size:17px;
+}
+.mini-env::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom right,transparent 49%,rgba(155,44,58,.28) 50%,transparent 52%) 0 0/50% 60% no-repeat,
+    linear-gradient(to bottom left,transparent 49%,rgba(155,44,58,.28) 50%,transparent 52%) 100% 0/50% 60% no-repeat;
+}
+.mini-env i{position:relative;font-style:normal;line-height:1;margin-top:5px}
+.letter-choice.read .mini-env{background:#f7ecd6;border-color:#e2cfa6}
+.letter-choice .meta{min-width:0}
+.letter-choice strong{display:block;font-family:var(--display);font-size:21px;font-weight:600;line-height:1.15;color:var(--red-deep)}
+.letter-choice small{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.4}
+.letter-choice .tick{margin-left:auto;flex:none;color:var(--gold);font-size:13px;font-style:italic;font-family:var(--display)}
+
+.reveal{
+  margin-top:22px;padding:20px 16px;text-align:center;border:1px dashed var(--red);border-radius:4px;
+  background:linear-gradient(#fdf1ee,#fbe8e6);animation:surprise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.reveal .spark{font-size:26px;letter-spacing:6px}
+.reveal p{margin:8px 0 4px;font-size:16px;line-height:1.7;color:var(--red-deep)}
+@keyframes surprise{
+  0%{opacity:0;transform:translateY(14px) scale(.96)}
+  60%{opacity:1;transform:translateY(-3px) scale(1.01)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- Letter 9: plain, separate, quiet ---------- */
+body.plain{background:#fff;color:#222}
+body.plain .app{background:#fff}
+body.plain .top,body.plain #fall{display:none}
+.plain-letter{padding:34px 6px 10px;font-family:Georgia,"Times New Roman",serif;color:#222}
+.plain-letter h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:28px;text-align:left;color:#222;margin:0 0 26px}
+.plain-letter p{font-size:17px;line-height:1.8;color:#222}
+.plain-letter .plain-back{
+  margin-top:34px;padding:10px 0;background:none;border:0;border-bottom:1px solid #999;border-radius:0;
+  color:#222;font-family:Georgia,serif;font-size:16px;min-height:44px;
+}
+.plain-letter .plain-back:focus-visible{outline-color:#222}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  #fall{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+    <symbol id="i-bow" viewBox="0 0 64 44">
+      <path fill="currentColor" d="M32 20C20 3 3 5 5 20c2 15 17 13 27 0z"/>
+      <path fill="currentColor" d="M32 20C44 3 61 5 59 20c-2 15-17 13-27 0z"/>
+      <path fill="currentColor" d="M29 24l-9 17 9-4 3 5 3-5 9 4-9-17z" opacity=".85"/>
+      <circle cx="32" cy="20" r="6" fill="#7a1f2e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="fall" aria-hidden="true"></div>
+
+<main class="app" id="app">
+  <div class="top"><span>♡ my heart full of letters</span><span id="topLabel">a little keepsake</span></div>
+
+  <!-- WELCOME -->
+  <section class="page active" id="welcome" aria-label="Welcome">
+    <div class="paper">
+      <svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>
+      <div class="kicker">a little something from my heart</div>
+      <h1 tabindex="-1">My Heart Full of Letters for You</h1>
+      <div class="divider" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg class="star"><use href="#i-star"/></svg><svg><use href="#i-heart"/></svg></div>
+      <p class="center">I put these letters together in one little place. Each one carries words I wanted you to have.</p>
+      <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-card">for you</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal" aria-hidden="true">♡</span>
+      </button>
+      <p class="center sub" style="margin:0">Tap the envelope to begin.</p>
+    </div>
+    <div class="footer">made with love, one word at a time</div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="page" id="intro" aria-label="Introduction">
+    <div class="paper">
+      <svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>
+      <div class="kicker">before the letters</div>
+      <h1 tabindex="-1">A Small Explanation</h1>
+      <div class="divider" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg class="star"><use href="#i-star"/></svg><svg><use href="#i-heart"/></svg></div>
+      <div class="letter-text" id="introText"></div>
+      <div class="actions"><button class="btn" type="button" data-go="menu">See the letters</button></div>
+    </div>
+    <div class="footer">take your time</div>
+  </section>
+
+  <!-- MENU / COLLECTION -->
+  <section class="page" id="menu" aria-label="Letter collection">
+    <div class="paper">
+      <svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>
+      <div class="kicker">eight letters, one little collection</div>
+      <h1 tabindex="-1">Letters for You</h1>
+      <div class="divider" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg class="star"><use href="#i-star"/></svg><svg><use href="#i-heart"/></svg></div>
+      <p class="center sub">Open them in any order you like, and read them at your own pace.</p>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="menuBar"><span id="menuProgress"></span></div>
+      <p class="count" id="menuCount"></p>
+      <div class="choices" id="choices"></div>
+      <div id="reveal" aria-live="polite"></div>
+    </div>
+    <div class="footer">one page at a time</div>
+  </section>
+
+  <!-- LETTERS 1-8 -->
+  <section class="page" id="letter" aria-label="Letter">
+    <div class="paper" id="letterPaper">
+      <svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>
+      <div class="kicker" id="letterKicker"></div>
+      <h1 id="letterTitle" tabindex="-1"></h1>
+      <div class="divider" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg class="star"><use href="#i-star"/></svg><svg><use href="#i-heart"/></svg></div>
+      <div class="letter-text" id="letterText"></div>
+      <p class="sign" id="letterSign"></p>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="letterBar"><span id="letterProgress"></span></div>
+      <p class="count" id="letterCount"></p>
+      <div class="navrow">
+        <button class="btn secondary" type="button" id="prevBtn">Previous</button>
+        <button class="btn" type="button" id="nextBtn">Next letter</button>
+      </div>
+      <div class="actions" style="margin-top:14px"><button class="btn secondary" type="button" data-go="menu">Back to letters</button></div>
+    </div>
+    <div class="footer">thank you for reading</div>
+  </section>
+
+  <!-- LETTER 9: built on demand, never present in the page before it is unlocked -->
+  <section class="page" id="hiddenPage" aria-label="Hidden letter"></section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Old versions saved progress in localStorage. Letter 9 must never depend on it. */
+  try { localStorage.removeItem('heartLettersOpened'); } catch (e) {}
+
+  /* =========================================================
+     EDIT YOUR WORDS HERE
+     - Blank line = new paragraph.
+     - "sign" is the closing line under each letter (optional).
+     ========================================================= */
+  var INTRO = "Hi, mahal.\n\nMay ginawa ako para sa'yo. Matagal ko na itong gustong buuin, pero ngayon ko lang talaga nagawang pagsama-samahin yung mga gusto kong sabihin.\n\nHindi ito basta collection lang ng letters. Bawat page may kanya-kanyang dahilan kung bakit ko isinulat. May tungkol sa mga special days natin, sa mga pangarap ko para sa atin, sa mga simpleng bagay na gusto kong maranasan kasama ka, at sa mga bagay na minsan hindi ko nasasabi nang maayos kapag magkausap tayo.\n\nGusto kong mabasa mo ang mga ito sa sarili mong pace. Hindi mo kailangang tapusin lahat agad. Pwede mong balikan kahit kailan, lalo na kapag gusto mong maalala yung mga bagay na pinagsaluhan natin at yung mga plano na minsan nating pinag-usapan.\n\nSana habang binabasa mo, maramdaman mo kung gaano kita kamahal at kung gaano ako kasaya na naging parte ka ng buhay ko. ❤️";
+
+  var LETTERS = [
+    { emoji: "🎄", title: "Merry Christmas, Mahal", desc: "The Christmas I wanted to share with you", sign: "— mahal na mahal kita ♡",
+      text: "Merry Christmas, mahal! ❤️\n\nThird Christmas na natin ito together. Ang bilis lang isipin, no? Parang kailan lang yung unang Christmas natin, tapos ngayon pangatlo na. Ang dami na ring nangyari sa atin mula noon. May mga bagong memories, mga tawanan, mga gala, mga tampuhan, at mga simpleng araw na naging special dahil magkasama tayo.\n\nAlam mo, isa talaga sa mga gusto ko ngayong Christmas ay makasama ka. Sana nandito ka sa bahay namin, kasama ang family ko. Yung makikicelebrate ka, sabay tayong kakain, magkukulitan, at magkakaroon ng sarili nating moments kahit maraming tao sa paligid. Gusto ko yung feeling na hindi lang kita nakikita saglit o nakakasama sa labas, kundi kasama talaga kita sa isang araw na special para sa atin.\n\nHindi naman kailangan ng mamahaling regalo o sobrang gandang celebration. Kahit simpleng handa lang, kwentuhan, tawanan, at yakap, okay na ako. Mas gusto ko yung may memories tayong mabubuo kaysa sa kung gaano kamahal o ka-grand yung celebration. Sana makapag-picture tayo, makapagkulitan, at magkaroon ng mga moments na kapag binalikan natin after ilang taon, mapapangiti na lang tayo.\n\nGusto ko rin na kapag binasa mo ito sa ibang panahon, maalala mo kung gaano ko kagustong makasama ka ngayong araw. Baka years from now, mabuksan mo ulit itong letter at maalala mo yung Christmas na ito, kung ano yung mga nangyari, kung ano yung kinain natin, kung saan tayo nagpunta, o kung gaano tayo kakulit. Sana marami pa tayong ganitong memories na mababalikan.\n\nThank you kasi naging parte ka ng mga Christmas ko. Thank you sa mga moments na pinasaya mo ako, sa mga simpleng bagay na ginawa mo, at sa pagmamahal na binigay mo. Hindi man naging perfect ang lahat ng araw natin, masaya ako na ikaw yung kasama ko sa maraming bahagi ng buhay ko.\n\nSana makapagpahinga ka rin ngayong holiday, makapag-enjoy, at magkaroon ng maraming dahilan para ngumiti. Gusto kong maging masaya ka, hindi lang dahil Christmas kundi dahil deserve mo rin naman yung mga magagandang bagay sa buhay.\n\nMerry Christmas ulit, mahal. Sana ngayong araw, at sa mga susunod pang Christmas, may pagkakataon tayong gumawa ng panibagong memories together. At kung may wish man ako ngayong Christmas, isa ka talaga sa mga laman noon.\n\nI love you, mahal. ❤️" },
+    { emoji: "🌻", title: "A Letter to Remind You How Special You Are", desc: "For your dreams, your hard days, and your wins", sign: "— always proud of you ♡",
+      text: "Hey, mahal!\n\nGusto ko lang sabihin sa'yo kung gaano ako ka-proud sa'yo. Baka minsan hindi ko nasasabi nang diretso, o baka hindi ko rin naipapakita sa paraan na gusto mong maramdaman, pero nakikita ko kung gaano ka nagsisikap. Alam kong marami kang gustong ma-achieve at marami ka ring bagay na kailangang asikasuhin araw-araw.\n\nMay mga araw na okay ka, may mga araw na pagod ka, at may mga araw din siguro na gusto mo na lang humiga at huwag munang isipin ang lahat. Normal lang naman iyon. Hindi mo kailangang maging strong palagi. Hindi mo kailangang patunayan sa lahat na kaya mo lahat. Minsan okay lang magpahinga, umiyak kung kailangan, o aminin na nahihirapan ka. Hindi nababawasan ang halaga mo dahil lang may araw na hindi mo kaya.\n\nGusto kong malaman mo na naniniwala ako sa kakayahan mo. Kung may goal ka, pangarap, o bagay na gusto mong subukan, sana huwag mong pigilan ang sarili mo dahil lang natatakot kang magkamali. Hindi naman kailangang alam mo agad lahat. Matututuhan mo rin habang ginagawa mo. One step at a time lang, mahal. Kahit mabagal ang progress, progress pa rin iyon.\n\nGusto kong makita kang maabot yung mga bagay na pinaghihirapan mo. Gusto kong makita kang proud sa sarili mo, hindi lang dahil may achievement kang nakuha kundi dahil alam mong hindi ka sumuko kahit mahirap. At kapag dumating yung araw na may magandang mangyari sa'yo, sana ipagdiwang mo rin iyon. Kahit maliit na win lang, deserve mong maging masaya.\n\nSana maalala mo rin na hindi lang achievements mo ang dahilan kung bakit special ka. Hindi mo kailangang maging successful muna, magkaroon ng maraming pera, o maging perfect para maging proud ako sa'yo. Ikaw pa rin yan kahit may failures, kahit may mistakes, at kahit may mga araw na hindi mo gusto ang sarili mo.\n\nPlease take care of yourself, ha? Kumain ka nang maayos, magpahinga, at huwag masyadong magpaka-pressure. Gusto kong maabot mo yung dreams mo, pero gusto ko ring healthy at masaya ka habang ginagawa mo iyon.\n\nKung may araw na nagdududa ka sa sarili mo, balikan mo itong letter. Isipin mo na may taong naniniwala sa'yo at gustong makita kang magtagumpay. Nandito ako para suportahan ka, makinig sa mga kwento mo, at maging proud sa bawat progress mo.\n\nProud ako sa'yo, mahal. Hindi lang sa kung ano ang kaya mong gawin, kundi sa kung sino ka. ❤️" },
+    { emoji: "💌", title: "Our 32nd Monthsary", desc: "Two years and eight months of us", sign: "— happy monthsary, mahal ♡",
+      text: "Happy 32nd monthsary, mahal! ❤️\n\nTwo years and eight months na tayo. Thirty-two months. Ang dami na rin nating pinagdaanan, no? Parang kailan lang nagsimula tayo, tapos ngayon may sarili na tayong collection ng memories, inside jokes, pictures, kwento, at mga moments na tayo lang ang nakakaintindi.\n\nHindi ko alam kung paano ko eksaktong ipapaliwanag kung gaano ako kasaya na naging parte ka ng buhay ko. Ang daming bagay na nagbago simula nang dumating ka. Naging kasama kita sa maraming araw, naging kausap sa kung anu-anong oras, naging takbuhan ko, at naging isa sa mga taong gusto kong unang makausap kapag may nangyaring maganda o kahit simpleng bagay lang.\n\nHindi naman puro masayang moments ang meron tayo. May misunderstandings, tampuhan, away, at mga pagkakataong hindi natin agad naiintindihan ang isa't isa. May mga times na pareho tayong may gustong sabihin pero hindi natin maayos na naipapaliwanag. Pero kahit ganoon, hindi nabubura ng mga iyon yung mga masasayang araw na pinagsaluhan natin. Parte rin iyon ng journey natin, at sana mas matuto pa tayo mula roon.\n\nThank you sa lahat ng effort mo para sa atin. Sa mga dates na ikaw ang nagplano, sa mga pagkakataong ikaw ang gumastos, sa mga simpleng bagay na ginawa mo para mapasaya ako, sa mga times na nag-adjust ka, at sa mga panahong mas marami kang naibigay kaysa sa kaya kong ibalik noon. Hindi ko nakakalimutan iyon, mahal. Baka hindi ko lang palaging nasasabi, pero pinahahalagahan ko lahat.\n\nAlam kong may mga pagkakataong hindi ko nasusuklian nang maayos yung effort mo. May mga bagay akong hindi nagawa, may mga dates na hindi ko naiplano, at may mga pagkakataong hindi ko naiparamdam sa'yo na pinaghandaan kita. Gusto kong matutunan kung paano maging mas thoughtful at kung paano ipakita sa actions na mahalaga ka sa akin. Ayokong puro \"babawi ako\" lang ang marinig mo. Gusto kong may makita ka ring pagbabago.\n\nKung babalikan ko yung simula natin, gusto kong balikan yung mga unang usapan, unang dates, unang kulitan, at yung mga panahong unti-unti pa lang nating nakikilala ang isa't isa. Pero mas gusto kong magpatuloy tayo at magkaroon pa ng maraming bagong memories. Gusto ko pang ipagdiwang kasama ka ang maraming monthsaries, birthdays, Christmas, New Year, at kahit ordinaryong araw lang.\n\nHappy 32nd monthsary sa atin, mahal. Thank you for choosing to share these months with me. Sana patuloy pa nating dagdagan ang mga pahinang ito, one month and one memory at a time.\n\nI love you so much. ❤️" },
+    { emoji: "✨", title: "Happy New Year, Mahal", desc: "The new beginnings I wanted beside you", sign: "— cheers to us ♡",
+      text: "Happy New Year, mahal! 🎆\n\nAnother year na naman ang matatapos, at panibagong taon na naman ang sasalubungin natin. Third New Year na natin together. Ang saya isipin na ilang beses na rin tayong nagkaroon ng pagkakataong mag-wish para sa isa't isa at umasa na mas magiging maganda ang susunod na taon.\n\nAlam mo, gusto ko sanang salubungin ang bagong taon na kasama ka. Yung nandito ka sa bahay, kasama ang family ko, sabay tayong kakain, maghihintay ng countdown, tapos pagpatak ng alas-dose, yayakapin kita at babatiin ng Happy New Year. Gusto ko yung simpleng moment na iyon. Yung maraming ingay sa paligid, may fireworks, may mga taong nagse-celebrate, pero ang una kong gustong gawin ay yakapin ka.\n\nHindi ko kailangan ng malaking celebration o kung saan mang magarbong lugar. Gusto ko lang na nandiyan ka at may pagkakataon tayong magsimula ng panibagong taon together. Sana magkaroon tayo ng pictures, tawanan, at kwentong maaalala natin kapag lumipas na naman ang ilang taon.\n\nSana sa susunod na taon, mas marami pa tayong oras para sa isa't isa. Alam kong pareho tayong may responsibilities at hindi naman palaging madaling maghanap ng free time. May mga araw na pagod tayo, may mga bagay na kailangang unahin, at may times na hindi nagtatagpo ang schedule natin. Pero sana makahanap tayo ng paraan para hindi mawala yung time natin together. Kahit simpleng pagkain sa labas o maikling bonding lang, mahalaga pa rin iyon.\n\nGusto ko rin na mas marami tayong bagong memories. More dates, more food trips, more random gala, more pictures, at more places na mapupuntahan natin. Gusto kong subukan natin yung mga bagay na matagal na nating pinag-uusapan. Sana makapag-travel tayo, makakita ng bagong lugar, at magkaroon ng kwentong tayo lang ang may alam.\n\nSana mas maging understanding din tayo sa isa't isa. Kung may problema, pag-usapan natin. Kung may hindi maintindihan, tanungin natin. Kung may nasaktan, huwag nating ipagpaliban nang matagal yung pag-uusap. Hindi naman kailangang palaging may manalo sa argumento. Mas gusto kong pareho tayong maintindihan at matutong mag-adjust.\n\nAt habang hinahabol natin yung mga pangarap natin, sana huwag nating kalimutang alagaan ang sarili natin. Gusto kong pareho tayong mag-grow, maging successful, at maging masaya sa buhay.\n\nHappy New Year, mahal. Sana marami pa tayong taon na sabay na sasalubungin. At sana sa bawat countdown, ikaw pa rin yung yayakapin ko.\n\nI love you! ❤️" },
+    { emoji: "🏡", title: "Our Future — The Life I Imagine With You", desc: "The dreams and plans I wanted us to build", sign: "— one step at a time, together ♡",
+      text: "Our future, mahal.\n\nMinsan naiisip ko kung ano kaya ang buhay natin after a few years. Ano na kaya ang mga ginagawa natin? Saan na kaya tayo nakatira? May stable jobs na ba tayo? Nakakapag-travel na ba tayo? May sarili na ba tayong bahay? Ang dami kong naiisip kapag tungkol sa future natin, at minsan napapangiti na lang ako kasi ang dami kong gustong maranasan kasama ka.\n\nHindi naman ako nagmamadali sa mga bagay na iyon. Alam kong marami pa tayong kailangang pagdaanan at maraming bagay na kailangan munang ayusin sa buhay natin. May kanya-kanya pa tayong goals, responsibilities, at kailangan pang matutunan. Pero masaya lang isipin na may future akong gustong buuin kasama ka.\n\nGusto kong dumating yung panahon na hindi na natin kailangang masyadong mag-alala sa pamasahe, gas, pagkain, o kung may sapat ba tayong pera para makapag-date. Yung kaya na nating pumunta sa mga lugar na gusto natin, kumain sa restaurants na matagal na nating gustong subukan, at bumili ng simpleng bagay na gusto natin nang hindi masyadong iniisip kung kakasya pa ba ang budget. Gusto kong ako naman yung makakapag-treat sa'yo at makakapagplano ng dates na hindi ko kailangang alalahanin kung may sapat ba akong pera.\n\nGusto ko rin na makapag-travel tayo. Kahit hindi agad malayo o abroad. Kahit mga lugar muna na kaya nating puntahan, basta magkasama. Gusto kong makakita tayo ng bagong scenery, kumain ng local food, mag-picture, at minsan maligaw pa nga siguro habang naghahanap ng pupuntahan. HAHAHA. Gusto ko yung may mga kwento tayong mabubuo sa bawat trip.\n\nIni-imagine ko rin na someday magkakaroon tayo ng sarili nating peaceful place. Yung pagkatapos ng mahabang araw, may uuwian tayong tahanan. May makakausap, may yayakap, may makakasama. Hindi kailangang sobrang laki o mamahalin. Basta komportable, masaya, at atin. Yung may sarili tayong little routines, sabay kumain, magluto, maglinis, manood, at magpahinga.\n\nGusto kong makita kang maabot yung mga pangarap mo. Gusto kong magkaroon ka ng career na gusto mo at buhay na proud ka. At sana ganoon din ako. Gusto kong maging mas maayos sa buhay, maging responsible, at magkaroon ng kakayahang alagaan ang sarili ko at ang mga taong mahalaga sa akin.\n\nHindi ko rin maitatangging naiisip ko yung possibility na someday, kapag ready na tayo, magkaroon tayo ng sarili nating family. Yung may sarili tayong traditions, celebrations, at memories na tayo naman ang bubuo. Pero hindi kailangang madaliin. Darating din tayo roon kung pareho na tayong handa.\n\nGusto kong makasama ka sa mga simpleng bagay hanggang sa pagtanda natin. Yung kahit ilang taon na ang lumipas, kaya pa rin nating magkulitan, mag-asaran, at mag-date. Yung hindi natin nakakalimutan kung paano tayo nagsimula at kung bakit natin pinili ang isa't isa.\n\nHindi ko alam kung eksakto kung paano mangyayari ang future natin, pero noong iniisip ko ang buhay na gusto kong buuin, ikaw yung gusto kong kasama sa mga plano ko.\n\nSana sabay nating maabot ang mga pangarap natin, mahal. One step at a time. ❤️" },
+    { emoji: "🌷", title: "I Want All the Ordinary Days With You", desc: "The little moments I never want to take for granted", sign: "— kahit ordinaryong araw, basta ikaw ♡",
+      text: "Mahal,\n\nAlam mo, hindi lang naman yung special occasions ang gusto kong makasama ka. Actually, mas gusto ko rin yung mga ordinaryong araw na wala namang ganap. Yung walang birthday, monthsary, holiday, o kahit anong dahilan para mag-celebrate. Basta may time lang tayo para sa isa't isa.\n\nYung bigla tayong magkikita kahit saglit lang. Yung kakain tayo sa labas, mag-uusap habang nakaupo somewhere, o maghahanap ng pagkain kasi pareho tayong gutom pero hindi alam kung ano ang gusto. Yung minsan wala tayong maisip na gawin kaya kung saan-saan na lang tayo mapadpad. HAHAHA. Simple lang, pero masaya ako sa mga ganong moments.\n\nMiss ko rin yung mga pagkakataong magkasama tayo nang walang iniintinding oras. Yung hindi kailangang magmadali umuwi o mag-isip kung kailan ulit tayo magkikita. Gusto ko yung may time tayo para sa isa't isa, yung hindi tayo nagmamadali at talagang present tayo sa moment.\n\nSiyempre, miss ko na rin yung makakatabi kita matulog. Yung yayakapin kita, kukulitin, makakausap bago matulog, tapos minsan kung anu-ano pa rin ang pinag-uusapan natin kahit antok na tayo. Gusto ko ulit yung paggising ko na ikaw yung katabi ko. Kahit minsan magulo ang buhok mo o antok na antok ka pa, cute ka pa rin naman. HAHAHA.\n\nAt syempre, hindi mawawala yung cuddles natin. Yung yakap lang muna, pahinga, lambing, at kung anu-ano pang kulit. Cuddle lang muna tayo... pero alam mo naman, baka may bonus round pa. HAHAHAHA. JOKE! Pero seriously, miss ko na talaga yung closeness natin. Yung feeling na safe at comfortable tayo sa isa't isa.\n\nGusto ko rin yung mga simpleng routines. Sabay kumain, manood ng movie, magluto, maglinis, mag-shopping, o kahit mag-asaran lang sa bahay. Yung minsan wala tayong ginagawa pero ayaw pa rin nating matapos yung oras kasi masaya na tayong magkasama.\n\nAlam kong hindi naman lahat ng araw magiging masaya. May times na pagod tayo, may tampuhan, may sariling problema, o gusto lang nating mapag-isa. Pero gusto kong matutunan kung paano maging present sa buhay mo kahit sa mga araw na hindi maganda ang lahat. Hindi lang kita gustong kasama kapag masaya at convenient ang lahat.\n\nGusto ko rin sanang makabawi sa mga pagkakataong hindi kita nasusundo. May times na sobrang pagod ako kaya nakakatulog, at may mga pagkakataon ding hindi talaga ako basta-basta makalabas dahil sa sitwasyon dito sa bahay. Alam mo naman iyon. Hindi ko gustong isipin mong ayaw kitang samahan. Gusto ko rin naman, at sana magkaroon pa tayo ng maraming pagkakataong magkasama at makabawi sa mga missed moments.\n\nKasi mahal, hindi lang grand dates ang gusto ko. Gusto ko yung ordinaryong buhay na may ikaw. Yung tahimik na moments, simpleng kwentuhan, yakap, at mga araw na wala namang special pero special pa rin dahil magkasama tayo.\n\nMiss na miss na kita. ❤️" },
+    { emoji: "🎁", title: "Thank You for Loving Me — My Way of Giving Back", desc: "The effort I wanted to return to you", sign: "— thank you, mahal ♡",
+      text: "Mahal,\n\nMay mga bagay akong gustong sabihin sa'yo na baka hindi ko masyadong nasasabi noon. Una sa lahat, thank you. Thank you sa lahat ng effort mo para sa akin at para sa relationship natin. Hindi ko alam kung ilang beses ko na itong nasabi, pero gusto ko pa ring ipaalala sa'yo na hindi ko nakakalimutan yung mga ginawa mo.\n\nAlam kong may mga pagkakataong ikaw yung mas nag-a-adjust. Ikaw yung nagpa-plan ng dates, ikaw yung gumagastos, at ikaw yung gumagawa ng paraan para lang makapag-bonding tayo. May times na ikaw pa yung nag-aabot o tumutulong kapag kapos ako. Hindi ko nakakalimutan yung mga bagay na iyon, kahit minsan hindi ko naipapakita kung gaano ko sila pinahahalagahan.\n\nAlam mo naman yung naging situation ko dati. May mga araw na wala talaga akong budget. Minsan kahit simpleng pagkain, pamasahe, o gas, kailangan ko pang pag-isipan. May mga pagkakataong gusto kitang ilibre o dalhin sa lugar na gusto mo, pero hindi ko magawa dahil hindi talaga kaya ng pera ko noon. Aminado akong nalulungkot ako dahil gusto kong maibigay sa'yo yung mga bagay na deserve mong maranasan, pero hindi ko pa kayang gawin lahat.\n\nGusto ko sanang ako rin yung nag-aaya sa'yo sa dates. Ako naman yung gagastos minsan. Ako naman yung magbibigay ng gifts kahit simple lang. Gusto kong maranasan mo rin yung feeling na may pinaghandaan ako para sa'yo. Hindi dahil kailangan nating gumastos palagi, kundi dahil gusto kong maramdaman mong iniisip kita kahit wala namang occasion.\n\nMay mga pagkakataon din na hindi kita nasusundo. Minsan sobrang pagod ako kaya nakakatulog na lang, at may mga pagkakataon ding hindi talaga ako basta-basta makalabas dahil sa circumstances dito sa bahay. Alam mo naman kung ano yung sitwasyon ko rito, kaya hindi ko na kailangang ipaliwanag nang mahaba. Gusto ko lang malaman mo na hindi dahil ayaw kitang sunduin o samahan. Gusto ko rin naman, at alam kong may mga pagkakataong umasa ka na pupuntahan kita pero hindi ako nakapunta. Sorry sa mga ganong pagkakataon.\n\nGusto ko sanang bumawi sa mga bagay na iyon. Kapag kaya ko, gusto kitang sunduin, samahan, at siguraduhing nakauwi ka nang maayos. Gusto kong magkaroon tayo ng mas maraming pagkakataong magkita at makapag-bonding. Gusto kong ako naman yung magplano, mag-isip kung saan tayo pupunta, kung ano ang kakainin natin, at kung paano kita mapapasaya kahit sa simpleng paraan.\n\nHindi lang naman pera ang gusto kong ibigay sa'yo. Gusto kong matuto kung paano maging thoughtful. Yung maalala ko yung maliliit na bagay na gusto mo, yung mag-effort kahit walang special occasion, yung gumawa ng paraan para mapasaya ka, at yung hindi mo kailangang paulit-ulit pang sabihin kung ano ang kailangan mo. Gusto kong mas maging attentive sa mga bagay na mahalaga sa'yo.\n\nAlam kong hindi ko mababawi sa isang araw lang lahat ng pagkakataong nagkulang ako. Hindi rin naman dapat puro pangako lang. Gusto kong ipakita sa actions ko na natututo ako at gusto kong maging better partner. Hindi ko gustong maramdaman mong ikaw lang palagi ang nagbibigay o nag-aadjust.\n\nThank you kasi marami kang ginawa para sa akin sa mga panahong hindi pa maayos ang lahat sa akin. Thank you sa patience, sa tulong, sa pag-intindi, at sa pagmamahal na binigay mo. Sana magkaroon pa ako ng maraming pagkakataon para iparamdam sa'yo kung gaano kita pinahahalagahan.\n\nMahal na mahal kita. ❤️" },
+    { emoji: "🎀", title: "My Trust, My Loyalty, and My Promises", desc: "The kind of relationship I wanted us to protect", sign: "— I choose us, mahal ♡",
+      text: "Mahal,\n\nMay gusto akong ipaalala sa'yo tungkol sa atin. Gusto kong malaman mo na seryoso ako sa relationship natin at sa kung ano man ang binubuo natin. Hindi lang kita nakikita bilang girlfriend ko ngayon. Kapag iniisip ko yung mga susunod na taon, ikaw yung gusto kong makasama at makasabay sa buhay.\n\nGusto kong maging relationship natin yung may tiwala sa isa't isa. Yung hindi natin kailangang magtago ng mga bagay na dapat naman nating pag-usapan. Yung kaya nating maging honest kahit minsan mahirap sabihin ang totoo. Para sa akin, importante iyon dahil ayokong umabot tayo sa puntong hindi na natin alam kung paano mag-open up sa isa't isa.\n\nAlam kong may mga misunderstandings tayo. May mga pagkakataong hindi natin agad naiintindihan yung gusto o nararamdaman ng isa't isa. Minsan may nasasabi tayong hindi naman talaga natin intensyon, tapos nagkakaroon ng tampuhan. May times din na pareho tayong naghihintay na maintindihan tayo, pero hindi natin nasasabi nang maayos kung ano ba talaga ang kailangan natin.\n\nGusto kong matutunan natin kung paano mahalin ang isa't isa sa paraang mas naiintindihan natin. Alam kong hindi palaging pareho ang love language natin. May mga bagay na natural para sa akin pero baka hindi iyon yung kailangan mo, at may mga bagay ka ring ginagawa na baka hindi ko agad napapansin. Gusto kong mas maintindihan iyon. Ayokong isipin natin na hindi tayo mahal dahil lang magkaiba yung paraan natin ng pagpapakita nito.\n\nGusto kong maging mas open tayo sa isa't isa. Kung may kulang, sabihin natin. Kung may nasaktan, pag-usapan natin. Kung may kailangan tayong baguhin, tulungan natin ang isa't isa. Hindi naman kailangang palaging may manalo o matalo sa bawat argumento. Mas gusto kong pareho tayong maintindihan kaysa pareho tayong masaktan. Sana hindi natin hayaang lumamig ang relationship natin dahil lang may mga bagay tayong hindi nasasabi.\n\nAt tungkol sa loyalty, gusto kong maging malinaw na seryoso ako roon. Ayokong magkaroon ng ibang tao sa pagitan natin. Gusto kong maging faithful sa'yo at gusto ko rin na pareho nating respetuhin ang commitment natin. Hindi dahil pinipilit natin ang isa't isa, kundi dahil iyon ang pinili nating ibigay sa relationship natin. Gusto kong maging panatag tayo sa isa't isa, hindi yung palaging may duda o takot.\n\nHindi ko sinasabing magiging perfect ako. May mga pagkakataon pa rin na magkakamali ako, may mga bagay pa rin akong kailangang matutunan. Pero gusto kong maging accountable sa mga pagkukulang ko at hindi basta magdadahilan. Gusto kong maging partner na kaya mong kausapin, pagkatiwalaan, at lapitan kapag may problema.\n\nGusto kong maging safe place mo, mahal. Yung kaya mong sabihin sa akin ang nararamdaman mo nang hindi ka natatakot na huhusgahan kita. At gusto ko rin na ganoon tayo sa isa't isa. Sana hindi tayo matakot magsabi ng totoo, kahit hindi palaging madali.\n\nGusto kong patuloy nating piliin ang isa't isa—not just when things are easy, but also when we need patience, understanding, and effort. Sana alagaan natin kung ano ang meron tayo at huwag nating kalimutang pareho tayong may responsibilidad na panatilihing healthy ang relationship natin.\n\nI trust you, mahal. At gusto kong patuloy nating piliin ang isa't isa nang buong puso. ❤️" }
+  ];
+
+  /* Letter 9 — written after the breakup. It is created only after all eight letters have been opened. */
+  var HIDDEN = {
+    title: "One Last Page — When Everything Changed",
+    text: "Mahal,\n\nHindi ko talaga inakalang darating ako sa part na ito ng mga letters.\n\nNoong November ko pa sinimulan ang project na ito. Ang plano ko talaga ay matapos lahat para sa November 25, our monthsary. Pero hindi ko natapos on time. Kaya ipinagpatuloy ko na lang, dahil gusto ko pa rin itong ibigay sa'yo. Ginawa ko sana itong surprise gift para sa Christmas, at para na rin sa December monthsary natin.\n\nGusto ko sanang maging iba yung gift na ito. Hindi lang basta regalo na matatanggap mo tapos itatabi mo. Gusto kong magkaroon ka ng something na pwede mong balikan. Yung kahit lumipas ang panahon, pwede mong buksan ulit, basahin, at balikan yung mga nararamdaman ko noong ginagawa ko ito.\n\nBago ako umalis para sa one-week training ko, natapos ko rin yung unang eight letters. Hindi pa tapos yung website, pero nasa isip ko na ibibigay ko na lang sa'yo kapag Christmas. Excited pa nga ako noon kasi iniisip ko kung ano magiging reaction mo kapag nakita mo lahat.\n\nPero hindi ko inakalang ganito pala ang magiging ending ng plano ko.\n\nHabang sinusulat ko yung mga unang letters, iniisip ko yung future natin. Ini-imagine ko kung paano tayo magse-celebrate ng Christmas, New Year, at mga susunod nating monthsaries. Iniisip ko yung mga dates, travel, bahay, simpleng buhay, at lahat ng bagay na gusto kong maranasan kasama ka.\n\nHindi ko naman alam na darating yung araw na lahat ng iyon, bigla na lang mawawala sa mga plano ko.\n\nNung nalaman kong may iba ka nang minamahal at hindi ako yung pinili mo, parang hindi ko alam kung saan ko ilalagay yung sarili ko. Ang dami kong gustong sabihin, pero wala akong mahanap na tamang salita. Ang dami kong gustong gawin, pero hindi ko na alam kung para saan pa yung mga plano ko.\n\nAng sakit, mahal. Sobrang sakit.\n\nHindi lang dahil nawala yung taong mahal ko. Kundi dahil nawala rin yung future na matagal kong ini-imagine kasama ka. Yung mga bagay na dati excited akong abangan, ngayon parang mga pangarap na hindi na mangyayari. Yung mga lugar na gusto nating puntahan, mga celebration na gusto nating pagsaluhan, at mga simpleng araw na gusto kong makasama ka—lahat iyon biglang naging alaala na lang ng mga bagay na inaasahan ko.\n\nMay mga araw na hindi ko na alam kung paano sisimulan ulit ang araw ko. Yung dati may mga bagay akong inaabangan, may motivation ako, may dahilan para magsikap at isipin kung ano yung susunod naming gagawin. Ngayon, minsan parang wala akong makita sa unahan. Parang ang dilim ng future na dati sobrang linaw sa isip ko.\n\nMay mga pagkakataong sobrang bigat na ng nararamdaman ko, na pumapasok sa isip ko kung paano ko pa kakayanin ang lahat. Pero kahit ganoon, nandito pa rin ako. Sinusubukan kong bumangon, kahit hindi ko pa alam kung paano magiging okay ang lahat. Hindi ko man maibalik agad yung dating sarili ko, gusto kong maniwala na darating din yung araw na magiging maayos ulit ako.\n\nHindi ko rin naman gustong sabihin na wala akong pagkukulang. Alam kong may mga bagay akong hindi nagawa para sa'yo. May mga pagkakataong kulang ako sa effort, may mga pagkakataong hindi ko naipakita nang maayos yung pagmamahal ko, at may mga bagay na sana mas inasikaso ko habang may pagkakataon pa.\n\nGusto ko sanang makabawi. Gusto ko sanang maranasan mo rin yung mga bagay na dati ikaw ang gumagawa para sa atin. Gusto kong maging mas maayos na partner. Pero ngayon, naiintindihan ko na hindi lahat ng gusto nating mangyari ay mangyayari, kahit gaano natin iyon kagustuhin.\n\nHindi ko alam kung ano ang nararamdaman mo ngayon habang binabasa mo ito. Hindi ko rin alam kung babalikan mo pa ba ang mga naunang letters o kung matatapos mo ba itong basahin. Pero kung nandito ka na sa huling page, gusto kong malaman mo na lahat ng unang eight letters ay totoo. Hindi sila isinulat para lang maging magandang Christmas gift. Bawat isa doon ay may bahagi ng mga pangarap, plano, at pagmamahal na gusto kong ibigay sa'yo.\n\nHindi ko pinagsisisihan na minahal kita. Hindi ko rin pinagsisisihan yung halos tatlong taon na magkasama tayo. Marami akong natutunan sa'yo at marami akong memories na habang-buhay kong dadalhin.\n\nThank you sa mga panahong pinili mo ako. Thank you sa mga pagkakataong naging masaya tayo. Thank you sa pag-aalaga, sa effort, sa pag-intindi, at sa pagmamahal na binigay mo sa akin. Hindi ko man naibalik lahat sa paraang gusto ko noon, hindi ibig sabihin na hindi ko iyon pinahalagahan.\n\nHindi ko alam kung may chance pa ba na magtagpo ulit yung mga landas natin. May parte pa rin sa akin na umaasang baka someday, kapag mas maayos na ang lahat at kung pareho pa nating gusto, magkaroon pa tayo ng pagkakataong ayusin ang mga bagay na hindi natin naayos noon. Pero hindi ko gustong pilitin ka o hingin sa'yo ang isang bagay na hindi mo na kayang ibigay.\n\nFor now, I just want to thank you for being part of my life.\n\nSana maging masaya ka. Sana maabot mo lahat ng pangarap mo. Sana maalagaan mo ang sarili mo at huwag mong kalimutang magpahinga. Sana makapunta ka sa mga lugar na gusto mong puntahan at maranasan mo yung mga bagay na matagal mo nang gustong gawin.\n\nAt kung sakaling balikan mo ang website na ito in the future, sana maalala mo hindi lang yung ending, kundi pati yung mga araw na masaya tayo. Yung mga simpleng bagay, yung mga pangarap, at yung pagmamahal na minsan nating pinagsaluhan.\n\nThe first eight letters were the future I wanted with you.\n\nThis ninth letter is what I had to write when that future was no longer ours.\n\nHindi ko alam kung saan ako dadalhin ng mga susunod na araw, pero susubukan kong hanapin ulit ang sarili ko.\n\nHanggang dito muna, mahal.\n\nThank you for being my favorite part of so many days.\n\n— From the person who once imagined forever with you. ❤️"
+  };
+
+  /* =========================================================
+     ARCHIVED DRAFTS (from the earlier version, kept so nothing is lost).
+     Not shown anywhere on the site.
+
+     "A Life Without You":
+       Life feels different without you. There are moments when I still instinctively want to tell you something,
+       share a small achievement, or ask how your day went. Then I remember that things are no longer the same.
+       I am learning to face those quiet moments, to become stronger on my own, and to accept the changes I cannot control.
+       I won't pretend that everything is easy. But I hope, with time, I learn to carry the memories without allowing
+       the sadness to stop me from living.
+
+     "My Apology":
+       I want to say sorry for the times I fell short. I'm sorry for the moments I made you feel unappreciated, for the
+       things I failed to notice, and for the ways I could have shown my love better. I know an apology cannot undo what
+       happened, and I don't expect these words to erase the hurt. I am responsible for learning from my mistakes and
+       becoming better through my actions. You deserved patience, understanding, and effort. I'm sorry for the times I
+       did not give those the way I should have.
+
+     "One Last Page" (old letter 8):
+       If you've reached this page, thank you for taking the time to read these letters. I made this because I wanted to
+       express some things in a thoughtful way. Not every feeling is easy to say out loud, and sometimes writing helps me
+       find the words. I am grateful for the good memories, and I hope life brings you the happiness and peace you deserve.
+       Whatever the future looks like, please take care of yourself. With sincerity and care, me. ♡
+     ========================================================= */
+
+  /* ---------- session state: in memory only, so a refresh or reopen always resets it ---------- */
+  var TOTAL = LETTERS.length;
+  var state = { viewed: new Set(), unlocked: false, revealShown: false, current: 0, page: 'welcome' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LABELS = { welcome: 'a little keepsake', intro: 'before the letters', menu: 'the collection', letter: 'one letter at a time' };
+
+  function resetProgress() {
+    state.viewed.clear();
+    state.unlocked = false;
+    state.revealShown = false;
+  }
+
+  function fillParagraphs(el, text) {
+    el.textContent = '';
+    String(text).split(/\n{2,}/).forEach(function (chunk) {
+      var p = document.createElement('p');
+      p.textContent = chunk.replace(/^\n+|\n+$/g, '');
+      el.appendChild(p);
+    });
+  }
+
+  function replay(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  /* ---------- rendering ---------- */
+  function renderMenu() {
+    var list = $('choices');
+    list.textContent = '';
+    LETTERS.forEach(function (l, i) {
+      var read = state.viewed.has(i);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'letter-choice' + (read ? ' read' : '');
+      b.innerHTML =
+        '<span class="mini-env" aria-hidden="true"><i>' + l.emoji + '</i></span>' +
+        '<span class="meta"><strong></strong><small></small></span>' +
+        (read ? '<span class="tick">opened ✓</span>' : '');
+      b.querySelector('strong').textContent = l.title;
+      b.querySelector('small').textContent = l.desc;
+      b.setAttribute('aria-label', l.title + (read ? ', already opened' : ''));
+      b.addEventListener('click', function () { openEnvelope(b, i); });
+      list.appendChild(b);
+    });
+
+    var n = state.viewed.size;
+    $('menuProgress').style.width = (n / TOTAL * 100) + '%';
+    $('menuBar').setAttribute('aria-valuenow', n);
+    $('menuCount').textContent = n + ' of ' + TOTAL + ' letters opened';
+
+    var box = $('reveal');
+    box.textContent = '';
+    if (state.unlocked && state.revealShown) {
+      var d = document.createElement('div');
+      d.className = 'reveal';
+      d.innerHTML =
+        '<div class="spark" aria-hidden="true">✧ 💌 ✧</div>' +
+        '<p>You read every letter, and there was one more waiting for you.</p>' +
+        '<div class="actions" style="margin-top:14px"><button class="btn" type="button" id="openHidden">Open it</button></div>';
+      box.appendChild(d);
+      $('openHidden').addEventListener('click', function () { go('hidden'); });
+    }
+  }
+
+  function renderLetter(i) {
+    var l = LETTERS[i];
+    state.current = i;
+    state.viewed.add(i);                    // a Set: the same letter twice still counts once
+    if (state.viewed.size === TOTAL) state.unlocked = true;
+
+    var n = state.viewed.size;
+    $('letterKicker').textContent = 'Letter ' + (i + 1) + ' of ' + TOTAL;
+    $('letterTitle').textContent = l.title;
+    fillParagraphs($('letterText'), l.text);
+    $('letterSign').textContent = l.sign || '— with love ♡';
+    $('letterProgress').style.width = (n / TOTAL * 100) + '%';
+    $('letterBar').setAttribute('aria-valuenow', n);
+    $('letterCount').textContent = n + ' of ' + TOTAL + ' letters opened';
+    $('prevBtn').disabled = (i === 0);
+    $('nextBtn').textContent = (i === TOTAL - 1) ? 'Back to letters' : 'Next letter';
+    replay($('letterPaper'), 'unfold');
+  }
+
+  function renderHidden() {
+    var s = $('hiddenPage');
+    s.textContent = '';
+    var wrap = document.createElement('article');
+    wrap.className = 'plain-letter';
+    var h = document.createElement('h1');
+    h.tabIndex = -1;
+    h.textContent = HIDDEN.title;
+    wrap.appendChild(h);
+    var body = document.createElement('div');
+    fillParagraphs(body, HIDDEN.text);
+    wrap.appendChild(body);
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'plain-back';
+    back.textContent = 'Back to the letters';
+    back.addEventListener('click', function () { go('menu'); });
+    wrap.appendChild(back);
+    s.appendChild(wrap);
+  }
+
+  function clearHidden() { $('hiddenPage').textContent = ''; }
+
+  /* ---------- navigation ---------- */
+  function go(page, opts) {
+    opts = opts || {};
+    var push = opts.push !== false;
+    var idx = opts.idx;
+
+    if (page === 'hidden' && !(state.unlocked && state.revealShown)) page = 'menu';
+    if (page === 'letter' && !(typeof idx === 'number' && idx >= 0 && idx < TOTAL)) page = 'menu';
+
+    if (page === 'menu') {
+      if (state.unlocked) {
+        if (state.revealShown) resetProgress();   // coming back again: the surprise is hidden once more
+        else state.revealShown = true;            // first visit after unlocking: the surprise appears
+      }
+      renderMenu();
+    }
+    if (page !== 'hidden') clearHidden();
+    if (page === 'letter') renderLetter(idx);
+    if (page === 'hidden') renderHidden();
+
+    state.page = page;
+    var plain = page === 'hidden';
+    document.body.classList.toggle('plain', plain);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', plain ? '#ffffff' : '#f3dedb');
+    $('topLabel').textContent = LABELS[page] || '';
+
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    var section = page === 'hidden' ? $('hiddenPage') : $(page);
+    section.classList.add('active');
+    if (page !== 'letter') { var paper = section.querySelector('.paper'); if (paper) replay(paper, 'unfold'); }
+
+    var st = { page: page, idx: page === 'letter' ? idx : undefined };
+    var sameAsNow = history.state && history.state.page === st.page && history.state.idx === st.idx;
+    if (push && !sameAsNow) history.pushState(st, '');
+    else history.replaceState(st, '');
+
+    window.scrollTo(0, 0);
+    var heading = section.querySelector('h1');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  function openEnvelope(btn, i) {
+    if (reduceMotion) { go('letter', { idx: i }); return; }
+    btn.classList.add('opening');
+    btn.style.transform = 'scale(.98)';
+    setTimeout(function () { go('letter', { idx: i }); }, 160);
+  }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-go')); });
+  });
+  $('prevBtn').addEventListener('click', function () { if (state.current > 0) go('letter', { idx: state.current - 1 }); });
+  $('nextBtn').addEventListener('click', function () {
+    if (state.current >= TOTAL - 1) go('menu'); else go('letter', { idx: state.current + 1 });
+  });
+
+  $('envelope').addEventListener('click', function () {
+    var env = this;
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    setTimeout(function () { go('intro'); }, reduceMotion ? 0 : 1150);
+  });
+
+  window.addEventListener('popstate', function (e) {
+    var s = e.state || { page: 'welcome' };
+    go(s.page, { idx: s.idx, push: false });
+  });
+  /* Restored from the back/forward cache? Start fresh so the hidden letter stays hidden. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
+  /* ---------- intro text + soft falling hearts/stars ---------- */
+  fillParagraphs($('introText'), INTRO);
+
+  if (!reduceMotion) {
+    var fall = $('fall'), glyphs = ['♡', '✦', '♥', '✧', '❄'], colors = ['#c98a92', '#c9a45c', '#9b2c3a', '#e0a9ae'];
+    for (var k = 0; k < 14; k++) {
+      var s = document.createElement('span');
+      s.textContent = glyphs[k % glyphs.length];
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.fontSize = (11 + Math.random() * 12) + 'px';
+      s.style.color = colors[k % colors.length];
+      s.style.animationDuration = (16 + Math.random() * 14) + 's';
+      s.style.animationDelay = (-Math.random() * 28) + 's';
+      s.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      fall.appendChild(s);
+    }
+  }
+
+  history.replaceState({ page: 'welcome' }, '');
+  renderMenu();
+})();
+</script>
+</body>
+</html>
